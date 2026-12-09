@@ -27,6 +27,37 @@ Step 3 results (600 samples, noise 0.35):
 - Pick hyperparameters on the validation set and touch the test set once, or the test score turns optimistic.
 - With small validation sets one prediction moves accuracy by about 1%, so k-fold cross-validation gives a steadier choice.
 
+## Day 2: linear regression with gradient descent
+
+Folder: `day02_linear_regression/`. Walkthrough and interview questions: [`EXPLAINED.md`](day02_linear_regression/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_gradient_descent.py` | Linear regression trained with gradient descent in plain NumPy, checked against the normal equation |
+| 2 | `step2_learning_rate.py` | Learning rates 0.001, 0.01, 0.1 and 1.1 on the same data: too slow, slow, converged, diverged |
+| 3 | `step3_sklearn_compare.py` | My version vs scikit-learn's `LinearRegression`, then `Ridge` and `Lasso` on 30 features where only 5 matter |
+
+Step 1: gradient descent (200 epochs, lr 0.1) and the normal equation both give weights 3.911, -2.978, 2.039 and bias 6.843 (true values 4, -3, 2 and 7). Loss falls to 0.993, the noise floor.
+
+Step 3, part B (90 train / 30 validation / 30 test, alpha chosen on validation):
+
+| Model | Alpha | Train MSE | Val MSE | Test MSE | Zero weights |
+| --- | --- | --- | --- | --- | --- |
+| LinearRegression | none | 113.7 | 364.7 | 462.6 | 0 of 30 |
+| Ridge | 0.1 | 113.7 | 364.2 | 463.4 | 0 of 30 |
+| Lasso | 3 | 206.1 | 253.9 | 342.8 | 24 of 30 |
+
+![Learning rates](day02_linear_regression/learning_rates.png)
+
+![Coefficients: LinearRegression vs Lasso](day02_linear_regression/coefficients.png)
+
+**Takeaways**
+
+- The MSE gradient is `(2/n) * X.T @ error`. Writing it once by hand makes every optimizer that follows easier to read.
+- If training loss rises or turns into `nan`, check the learning rate first.
+- With many features and few rows, Lasso drops the useless ones and generalises better. Lasso kept all 5 real features plus one extra.
+- Fit the scaler on training data only.
+
 ## Run it
 
 ```bash
@@ -35,4 +66,8 @@ cd day01_overfitting
 python step1_split.py
 python step2_depth_sweep.py
 python step3_noisy_overfit.py
+cd ../day02_linear_regression
+python step1_gradient_descent.py
+python step2_learning_rate.py
+python step3_sklearn_compare.py
 ```
