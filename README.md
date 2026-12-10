@@ -58,6 +58,31 @@ Step 3, part B (90 train / 30 validation / 30 test, alpha chosen on validation):
 - With many features and few rows, Lasso drops the useless ones and generalises better. Lasso kept all 5 real features plus one extra.
 - Fit the scaler on training data only.
 
+## Day 3: logistic regression, imbalanced data and the decision threshold
+
+Folder: `day03_logistic_regression/`. Walkthrough and interview questions: [`EXPLAINED.md`](day03_logistic_regression/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_logistic_gd.py` | Logistic regression with sigmoid, log loss and gradient descent in plain NumPy, matching scikit-learn's weights to about two decimals |
+| 2 | `step2_imbalance_threshold.py` | On data with 5% positives, accuracy hides a model that misses almost every positive. The threshold is tuned on validation and checked once on test. |
+
+Step 2, test set (53 positives out of 1,000 rows):
+
+| Model | Accuracy | Precision | Recall | Positives caught |
+| --- | --- | --- | --- | --- |
+| Always predict 0 | 0.947 | 0.000 | 0.000 | 0 |
+| Threshold 0.5 | 0.945 | 0.250 | 0.019 | 1 |
+| Threshold 0.2 (chosen on validation) | 0.938 | 0.404 | 0.358 | 19 |
+
+![Precision and recall vs threshold](day03_logistic_regression/threshold_tradeoff.png)
+
+**Takeaways**
+
+- Logistic regression is linear regression plus a sigmoid, trained with log loss. The gradient keeps the same shape.
+- On imbalanced data, compare against the "always predict the majority class" baseline before trusting accuracy.
+- 0.5 is a default. Pick the threshold on validation, based on what each kind of mistake costs.
+
 ## Run it
 
 ```bash
@@ -70,4 +95,7 @@ cd ../day02_linear_regression
 python step1_gradient_descent.py
 python step2_learning_rate.py
 python step3_sklearn_compare.py
+cd ../day03_logistic_regression
+python step1_logistic_gd.py
+python step2_imbalance_threshold.py
 ```
