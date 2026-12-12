@@ -83,6 +83,25 @@ Step 2, test set (53 positives out of 1,000 rows):
 - On imbalanced data, compare against the "always predict the majority class" baseline before trusting accuracy.
 - 0.5 is a default. Pick the threshold on validation, based on what each kind of mistake costs.
 
+## Day 4: Bayes' theorem, Naive Bayes, KNN and better metrics
+
+Folder: `day04_naive_bayes_knn/`. Walkthrough and interview questions: [`EXPLAINED.md`](day04_naive_bayes_knn/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_base_rate.py` | A 95%-sensitive fraud detector at a 5% base rate: half its flags are false alarms. Checked with Bayes' theorem and a 1M-row simulation |
+| 2 | `step2_naive_bayes.py` | Gaussian Naive Bayes from scratch; 93.9% test accuracy, same predictions as scikit-learn on every test row |
+| 3 | `step3_knn_scaling.py` | KNN from scratch on the wine data: 69.4% on raw features, 97.2% after `StandardScaler` |
+| 4 | `step4_roc_vs_pr.py` | On 5%-positive data, ROC-AUC 0.814 vs PR-AUC 0.304 for the same model |
+
+![ROC vs precision-recall](day04_naive_bayes_knn/roc_vs_pr.png)
+
+**Takeaways**
+
+- Always ask for the base rate. The same detector's flags go from 95% right to 2% right as the event gets rarer.
+- Scale features before any distance-based model.
+- On imbalanced data, report PR-AUC; ROC-AUC is flattered by the easy negatives.
+
 ## Run it
 
 ```bash
@@ -98,4 +117,9 @@ python step3_sklearn_compare.py
 cd ../day03_logistic_regression
 python step1_logistic_gd.py
 python step2_imbalance_threshold.py
+cd ../day04_naive_bayes_knn
+python step1_base_rate.py
+python step2_naive_bayes.py
+python step3_knn_scaling.py
+python step4_roc_vs_pr.py
 ```
