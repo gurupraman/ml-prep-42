@@ -102,6 +102,24 @@ Folder: `day04_naive_bayes_knn/`. Walkthrough and interview questions: [`EXPLAIN
 - Scale features before any distance-based model.
 - On imbalanced data, report PR-AUC; ROC-AUC is flattered by the easy negatives.
 
+## Day 5: decision trees, random forests, boosting and the feature importance trap
+
+Folder: `day05_trees_forests_boosting/`. Walkthrough and interview questions: [`EXPLAINED.md`](day05_trees_forests_boosting/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_compare_models.py` | Tree vs random forest vs gradient boosting over 20 random splits: the forest is 3.6 points better on average with half the spread |
+| 2 | `step2_forest_from_scratch.py` | A random forest built by hand from bootstrapped trees; at 300 trees it matches scikit-learn's 94.7% |
+| 3 | `step3_importance_trap.py` | A default forest gives a column of random numbers 68% of all feature importance. Permutation importance and `min_samples_leaf=50` fix it, and test accuracy rises from 69.4% to 76.9% |
+
+![Feature importance trap](day05_trees_forests_boosting/importance_trap.png)
+
+**Takeaways**
+
+- Forests reduce variance by averaging decorrelated trees; boosting reduces bias by fixing errors in sequence.
+- `feature_importances_` is measured on training data and favours high-cardinality columns. Check permutation importance on held-out data.
+- Add a random column as a sanity check: any feature ranked below it isn't earning its place.
+
 ## Run it
 
 ```bash
@@ -122,4 +140,8 @@ python step1_base_rate.py
 python step2_naive_bayes.py
 python step3_knn_scaling.py
 python step4_roc_vs_pr.py
+cd ../day05_trees_forests_boosting
+python step1_compare_models.py
+python step2_forest_from_scratch.py
+python step3_importance_trap.py
 ```
