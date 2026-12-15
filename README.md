@@ -120,6 +120,25 @@ Folder: `day05_trees_forests_boosting/`. Walkthrough and interview questions: [`
 - `feature_importances_` is measured on training data and favours high-cardinality columns. Check permutation importance on held-out data.
 - Add a random column as a sanity check: any feature ranked below it isn't earning its place.
 
+## Day 6: K-Means, DBSCAN and support vector machines
+
+Folder: `day06_svm_clustering/`. Walkthrough and interview questions: [`EXPLAINED.md`](day06_svm_clustering/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_kmeans_on_noise.py` | K-Means finds 4 balanced clusters in pure random noise. Its silhouette (0.416) matches a random reference (0.409); real blobs score 0.750 |
+| 2 | `step2_kmeans_from_scratch.py` | Lloyd's algorithm from scratch; 4 of 10 random starts hit a local minimum with 2.8x the error; the best matches scikit-learn exactly |
+| 3 | `step3_svm_kernels.py` | Two rings: linear SVM 60.8%, polynomial and RBF kernels 100%, and so does a linear SVM with one hand-made radius feature |
+| 4 | `step4_kmeans_vs_dbscan.py` | Two moons: K-Means ARI 0.466, DBSCAN 1.000 |
+
+![K-Means vs DBSCAN](day06_svm_clustering/kmeans_vs_dbscan.png)
+
+**Takeaways**
+
+- K-Means always returns k clusters. Check the silhouette against random reference data before believing them.
+- Run K-Means from several starts; one bad start can more than double the error.
+- Kernels let linear models draw curved boundaries; DBSCAN finds clusters of any shape.
+
 ## Run it
 
 ```bash
@@ -144,4 +163,9 @@ cd ../day05_trees_forests_boosting
 python step1_compare_models.py
 python step2_forest_from_scratch.py
 python step3_importance_trap.py
+cd ../day06_svm_clustering
+python step1_kmeans_on_noise.py
+python step2_kmeans_from_scratch.py
+python step3_svm_kernels.py
+python step4_kmeans_vs_dbscan.py
 ```
