@@ -139,6 +139,25 @@ Folder: `day06_svm_clustering/`. Walkthrough and interview questions: [`EXPLAINE
 - Run K-Means from several starts; one bad start can more than double the error.
 - Kernels let linear models draw curved boundaries; DBSCAN finds clusters of any shape.
 
+## Day 7: data leakage, Pipelines, PCA and a first project
+
+Folder: `day07_project1_pipelines/`. Walkthrough and interview questions: [`EXPLAINED.md`](day07_project1_pipelines/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| 1 | `step1_leakage_on_noise.py` | Pure noise with random labels scores 0.870 when features are selected before cross-validation, and 0.470 when selection sits inside a Pipeline (0.913 vs 0.526 over 20 datasets) |
+| 2 | `step2_pca_from_scratch.py` | PCA with NumPy's SVD on digits, matching scikit-learn; 29 of 64 components keep 95% of the variance |
+| 3 | `step3_pca_accuracy.py` | Scaler, PCA and logistic regression in a Pipeline: 2 components give 0.540, 40 get within a point of all 64 (0.969) |
+| 4 | `step4_model_shootout.py` | Every model from Days 1–6 in Pipelines with repeated 5-fold CV on breast cancer; logistic regression wins (CV ROC-AUC 0.995), test scored once: 0.996, 39 of 42 malignant caught |
+
+![Leakage on pure noise](day07_project1_pipelines/leakage_on_noise.png)
+
+**Takeaways**
+
+- Anything that learns from data (scaling, imputation, PCA, feature selection) goes inside the Pipeline, or cross-validation lies.
+- Choose the number of PCA components by the model's cross-validated score, not only by explained variance.
+- When models are tied within the CV spread, ship the simplest one.
+
 ## Run it
 
 ```bash
@@ -168,4 +187,9 @@ python step1_kmeans_on_noise.py
 python step2_kmeans_from_scratch.py
 python step3_svm_kernels.py
 python step4_kmeans_vs_dbscan.py
+cd ../day07_project1_pipelines
+python step1_leakage_on_noise.py
+python step2_pca_from_scratch.py
+python step3_pca_accuracy.py
+python step4_model_shootout.py
 ```
