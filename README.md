@@ -158,6 +158,26 @@ Folder: `day07_project1_pipelines/`. Walkthrough and interview questions: [`EXPL
 - Choose the number of PCA components by the model's cross-validated score, not only by explained variance.
 - When models are tied within the CV spread, ship the simplest one.
 
+## Day 8: neural networks and backpropagation from scratch
+
+Folder: `day08_neural_nets/`. Walkthrough and interview questions: [`EXPLAINED.md`](day08_neural_nets/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| – | `mlp.py` | A fully connected network in NumPy (about 80 lines) with hand-written backpropagation |
+| 1 | `step1_xor.py` | Logistic regression scores 50% on XOR. One hidden layer solves it, but 2 neurons only train successfully in 27 of 50 random starts; 8 neurons succeed in 50 of 50 |
+| 2 | `step2_gradient_check.py` | Backprop matches numerical gradients to about 1e-8 for tanh, sigmoid and ReLU; a planted bug shows up at 0.54 |
+| 3 | `step3_train_moons.py` | My 2-16-16-1 network on make_moons: test 0.935, same as scikit-learn's MLPClassifier (99% of predictions agree); logistic regression 0.885 |
+| 4 | `step4_what_changes_training.py` | 8 hidden layers with sigmoid: the first layer's gradient is about 8,000x smaller than the last, and it stays at 50%; tanh and ReLU reach about 0.92. Learning rate sweep from 0.001 to 5.0 |
+
+![Decision boundaries](day08_neural_nets/moons_boundary.png)
+
+**Takeaways**
+
+- Backprop is the chain rule applied layer by layer; check it with numerical gradients before trusting it.
+- A network that can represent a function won't always find it; wider networks are easier to train.
+- Sigmoid in hidden layers makes deep networks vanish; use ReLU or tanh.
+
 ## Run it
 
 ```bash
@@ -192,4 +212,9 @@ python step1_leakage_on_noise.py
 python step2_pca_from_scratch.py
 python step3_pca_accuracy.py
 python step4_model_shootout.py
+cd ../day08_neural_nets
+python step1_xor.py
+python step2_gradient_check.py
+python step3_train_moons.py
+python step4_what_changes_training.py
 ```
