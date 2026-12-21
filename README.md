@@ -178,6 +178,26 @@ Folder: `day08_neural_nets/`. Walkthrough and interview questions: [`EXPLAINED.m
 - A network that can represent a function won't always find it; wider networks are easier to train.
 - Sigmoid in hidden layers makes deep networks vanish; use ReLU or tanh.
 
+## Day 9: PyTorch, autograd and the training loop
+
+Folder: `day09_pytorch/`. Walkthrough and interview questions: [`EXPLAINED.md`](day09_pytorch/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| – | `common.py` | The Day 8 moons data and the 2-16-16-1 network as an `nn.Module` |
+| 1 | `step1_autograd_vs_numpy.py` | autograd matches Day 8's hand-written backprop to about 1e-17 for tanh, ReLU and sigmoid |
+| 2 | `step2_train_loop.py` | The five-line training loop. SGD and Adam both reach 0.940 on test; Adam gets below 0.2 training loss in 6–10 epochs, SGD in 32–60 |
+| 3 | `step3_training_loop_bugs.py` | Bugs that raise no error: no `zero_grad()` drops test accuracy from 0.936 to 0.631; sigmoid twice costs 1.4 points; no `model.eval()` with dropout gives 0.885–0.935 on the same test set |
+| 4 | `step4_digits_early_stopping.py` | A 10-class network on digits with early stopping and checkpointing: best validation loss at epoch 24, test 0.969 (logistic regression 0.964) |
+
+![Early stopping](day09_pytorch/early_stopping.png)
+
+**Takeaways**
+
+- `loss.backward()` adds to `.grad`; call `optimizer.zero_grad()` every step.
+- Output logits and let `BCEWithLogitsLoss` or `CrossEntropyLoss` apply the sigmoid or softmax.
+- Call `model.eval()` and use `torch.no_grad()` whenever you evaluate or serve the model.
+
 ## Run it
 
 ```bash
@@ -217,4 +237,9 @@ python step1_xor.py
 python step2_gradient_check.py
 python step3_train_moons.py
 python step4_what_changes_training.py
+cd ../day09_pytorch
+python step1_autograd_vs_numpy.py
+python step2_train_loop.py
+python step3_training_loop_bugs.py
+python step4_digits_early_stopping.py
 ```
