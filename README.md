@@ -198,6 +198,26 @@ Folder: `day09_pytorch/`. Walkthrough and interview questions: [`EXPLAINED.md`](
 - Output logits and let `BCEWithLogitsLoss` or `CrossEntropyLoss` apply the sigmoid or softmax.
 - Call `model.eval()` and use `torch.no_grad()` whenever you evaluate or serve the model.
 
+## Day 10: optimizers and learning rate schedules
+
+Folder: `day10_optimizers/`. Walkthrough and interview questions: [`EXPLAINED.md`](day10_optimizers/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| – | `optimizers.py` | SGD, momentum, RMSProp and Adam from scratch in NumPy |
+| 1 | `step1_ravine.py` | A valley 100x steeper one way: SGD needs 463 steps, momentum 139, Adam 104, RMSProp 7. Rotate the valley 45° and RMSProp needs 760, Adam 467, momentum still 145 |
+| 2 | `step2_match_torch.py` | My optimizers match `torch.optim` to about 1e-16 over 200 steps |
+| 3 | `step3_adam_bias_correction.py` | Without bias correction, Adam's early steps are up to 6.6x too large, not too small; at lr 0.01 that costs 1.2 points on digits |
+| 4 | `step4_lr_schedules.py` | Constant, step, cosine and warmup+cosine all finish within 0.2 points on digits: the data is too easy for the schedule to matter |
+
+![Optimizer paths](day10_optimizers/ravine_paths.png)
+
+**Takeaways**
+
+- Per-parameter step sizes (RMSProp, Adam) shine when hard directions line up with individual weights; momentum doesn't depend on that.
+- Test an optimizer on a rotated problem before trusting a toy benchmark.
+- Adam's bias correction stops early steps from being too large.
+
 ## Run it
 
 ```bash
@@ -242,4 +262,9 @@ python step1_autograd_vs_numpy.py
 python step2_train_loop.py
 python step3_training_loop_bugs.py
 python step4_digits_early_stopping.py
+cd ../day10_optimizers
+python step1_ravine.py
+python step2_match_torch.py
+python step3_adam_bias_correction.py
+python step4_lr_schedules.py
 ```
