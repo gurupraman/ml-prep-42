@@ -218,6 +218,26 @@ Folder: `day10_optimizers/`. Walkthrough and interview questions: [`EXPLAINED.md
 - Test an optimizer on a rotated problem before trusting a toy benchmark.
 - Adam's bias correction stops early steps from being too large.
 
+## Day 11: attention from scratch
+
+Folder: `day11_attention/`. Walkthrough and interview questions: [`EXPLAINED.md`](day11_attention/EXPLAINED.md).
+
+| Step | File | What it shows |
+| --- | --- | --- |
+| – | `attention.py` | Scaled dot-product attention, causal mask and multi-head attention in NumPy |
+| 1 | `step1_attention_from_scratch.py` | Matches PyTorch's `scaled_dot_product_attention` and `nn.MultiheadAttention` to about 1e-16 |
+| 2 | `step2_why_scale.py` | Without dividing by √d_k, at d_k = 1024 softmax puts 96% of the weight on one key and gradients are 7x smaller |
+| 3 | `step3_position_blind.py` | Shuffling the input just shuffles attention's output. On a task that depends on order, no position information gives 0.504; learned position embeddings give 1.000 |
+| 4 | `step4_key_value_recall.py` | Look up a key's value: 1 attention layer 0.328, 2 layers 1.000. The trained model puts 0.88 of its attention on the right value (takes about 5 minutes) |
+
+![Why scale](day11_attention/why_scale.png)
+
+**Takeaways**
+
+- The √d_k keeps softmax from saturating as models get wider.
+- Attention doesn't know order; position embeddings supply it.
+- Some lookups need two hops, which one attention layer can't do.
+
 ## Run it
 
 ```bash
@@ -267,4 +287,9 @@ python step1_ravine.py
 python step2_match_torch.py
 python step3_adam_bias_correction.py
 python step4_lr_schedules.py
+cd ../day11_attention
+python step1_attention_from_scratch.py
+python step2_why_scale.py
+python step3_position_blind.py
+python step4_key_value_recall.py
 ```
